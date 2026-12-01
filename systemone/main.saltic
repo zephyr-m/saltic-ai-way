@@ -21,7 +21,7 @@ use systemone.ide
 use systemone.builder
 use systemone.tasks
 
-STEPS = 8
+STEPS = 12
 DONE = "Does the code written so far already do the whole task?"
 DONE_YES = "The code already does everything the task asks; nothing more needs to be added."
 DONE_NO = "The code is still missing something needed to do the task."

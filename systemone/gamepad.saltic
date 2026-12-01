@@ -1,0 +1,28 @@
+-- gamepad — протокол «геймпад», первая версия: в каждый момент программа
+-- отдаёт свои кнопки — только допустимые сейчас действия; нажимает кто угодно
+-- (модель решений, человек, голос). Кнопка — имя (для программы) и подпись (для
+-- того, кто нажимает). Сколько кнопок всего — решение автора, пока без предела.
+--
+-- Gamepad { names, labels } — кнопки по порядку
+-- offer(name, label) -> none — добавить кнопку
+-- button(index) -> имя нажатой кнопки; "" — ничего не нажато (index < 0)
+
+use core.group
+
+Gamepad = Box {
+    names = [],
+    labels = []
+
+    skill offer(name, label) {
+        names = group.add(names, name)
+        labels = group.add(labels, label)
+        out none
+    }
+
+    skill button(index) {
+        (index < 0) {
+            out ""
+        }
+        out group.get(names, index)
+    }
+}

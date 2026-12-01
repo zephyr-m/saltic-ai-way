@@ -3,6 +3,7 @@
 --
 -- Driver { model, asked, log } — asked — сколько вопросов задано
 -- choose(state, instructions, options) -> номер варианта; -1 — ответ не прочитан
+-- press(state, instructions, pad) -> имя кнопки геймпада, которую нажала модель; ""
 -- judge(state, instructions, yes_text, no_text) -> вероятность «да» текстом (0…1)
 -- above(said, digit) -> yes, если число-текст 0…1 не меньше 0.digit
 -- post(state, question) -> json.Value ответа на вопрос «q» (NULL — не прочитан)
@@ -48,6 +49,10 @@ Driver = Box {
         }
         log = group.add(log, "  ? {instructions}\n    → ответ не прочитан")
         out -1
+    }
+
+    skill press(state, instructions, pad) {
+        out pad.button(choose(state, instructions, pad.labels))
     }
 
     skill judge(state, instructions, yes_text, no_text) {

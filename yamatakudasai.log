@@ -1,2 +1,4 @@
 13:49:22 UTC  ошибка: CheckFailed
   путь: Saltic.conclude@CHECKING · soul/toolchains/saltic/main.saltic:171 ← Saltic.conclude · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:226 ← program · soul/toolchains/saltic/main.saltic:245
+13:55:36 UTC  ошибка: CheckFailed
+  путь: Saltic.conclude@CHECKING · soul/toolchains/saltic/main.saltic:171 ← Saltic.conclude · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:226 ← program · soul/toolchains/saltic/main.saltic:245

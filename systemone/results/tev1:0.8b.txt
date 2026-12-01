@@ -14,7 +14,7 @@
   ? Does the code written so far already do the whole task?
     → 0.3914618248761936
   ? Which action should be done next to complete the task?
-    → print the value of a variable on the screen  (0.9182804670092135)
+    → print the value of a variable on the screen  (0.9063780236976644)
   ? Which variable should be printed on the screen?
     → sum  (1.0)
   [IDE] вывод: «5»
@@ -45,14 +45,14 @@ program() {
   ? Does the code written so far already do the whole task?
     → 0.30868618425369515
   ? Which action should be done next to complete the task?
-    → print the value of a variable on the screen  (0.7491051939883338)
+    → print the value of a variable on the screen  (0.7146345285166291)
   ? Which variable should be printed on the screen?
     → result  (1.0)
   [IDE] вывод: «7»
   ? Does the code written so far already do the whole task?
     → 0.4724067941437403
   ? Which action should be done next to complete the task?
-    → print the value of a variable on the screen  (0.7303048954847016)
+    → print the value of a variable on the screen  (0.6263605975585679)
   ? Which variable should be printed on the screen?
     → result  (1.0)
   [IDE] вывод: «7
@@ -84,7 +84,7 @@ program() {
   ? Does the code written so far already do the whole task?
     → 0.33937290470973935
   ? Which action should be done next to complete the task?
-    → print the value of a variable on the screen  (0.9663207522248132)
+    → print the value of a variable on the screen  (0.948773640619062)
   ? Which variable should be printed on the screen?
     → text  (1.0)
   [IDE] вывод: «Hello, Saltic»

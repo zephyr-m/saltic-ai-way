@@ -6,15 +6,18 @@
 -- Builder { task, lines, names, numbers, texts } — task — текст задачи
 -- learn(task) -> none — числа и тексты «в кавычках» из задачи
 -- code() -> текст программы; state(output) -> состояние для модели
--- step(speaker, output) -> none — одно действие: объявить или вывести
+-- step(speaker, output) -> none — одно нажатие геймпада: объявить, вывести или
+--     убрать неверную строку (кнопки — только допустимые сейчас)
 
 use core.str
 use core.group
 use systemone.driver
+use systemone.gamepad
 
 NAMES = ["sum", "difference", "product", "result", "greeting", "text"]
 DECLARE = "declare a new variable"
 SHOW = "print the value of a variable on the screen"
+REMOVE = "remove a line of code that is wrong"
 SINGLE = "a single value"
 KINDS = [SINGLE, "the sum of two values", "the difference of two values (first minus second)", "the product of two values"]
 SIGNS = ["", "+", "-", "*"]
@@ -114,20 +117,46 @@ Builder = Box {
         out none
     }
 
-    skill step(speaker, output) {
-        @actions = [DECLARE]
-        (group.count(names) > 0) {
-            actions = group.add(actions, SHOW)
+    skill remove(speaker, output) {
+        @shown = []
+        drum (lines) {
+            @full = group.get(lines, beat)
+            shown = group.add(shown, str.slice(full, 4, str.bytes(full)))
         }
-        @index = speaker.choose(state(output), "Which action should be done next to complete the task?", actions)
+        @index = speaker.choose(state(output), "Which line of code is wrong and should be removed?", shown)
         (index < 0) {
             out none
         }
-        (group.get(actions, index) == DECLARE) {
+        @line = group.get(shown, index)
+        drum (names) {
+            @name = group.get(names, beat)
+            (str.starts_with(line, "@{name} ") == yes) {
+                names = group.without(names, name)
+            }
+        }
+        @count = group.count(lines)
+        lines = group.concat(group.slice(lines, 0, index), group.slice(lines, index + 1, count))
+        out none
+    }
+
+    skill step(speaker, output) {
+        @pad = Gamepad {}
+        pad.offer("declare", DECLARE)
+        (group.count(names) > 0) {
+            pad.offer("show", SHOW)
+        }
+        (group.count(lines) > 0) {
+            pad.offer("remove", REMOVE)
+        }
+        @pressed = speaker.press(state(output), "Which action should be done next to complete the task?", pad)
+        (pressed == "declare") {
             declare(speaker, output)
         }
-        (group.get(actions, index) == SHOW) {
+        (pressed == "show") {
             show(speaker, output)
+        }
+        (pressed == "remove") {
+            remove(speaker, output)
         }
         out none
     }
