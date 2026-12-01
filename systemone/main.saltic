@@ -1,0 +1,92 @@
+-- systemone — полигон: модель решений (только выбор, /v1/systemone) пишет
+-- программы на Saltic из примитивов. Для каждой задачи: шаг (модель выбирает
+-- действие и значения) → IDE собирает и запускает → модель видит вывод и сама
+-- решает, готово ли. Сверка с ожидаемым выводом — только в итоге, модели она
+-- не подсказывается. Протокол — systemone/results/<модель>.txt.
+--
+-- Запуск из корня репозитория (нужен SALTIC_HOME и Ollama с моделью):
+--     saltic systemone/main.saltic .cache/systemone 16777216 x86_64
+--     .cache/systemone tev1:0.8b
+--
+-- Systemone { driver, ide, tasks, done } — done — сколько задач решено
+-- solve(index) -> yes, если вывод совпал с ожидаемым; run() — все задачи
+-- program(model) — вход
+
+use io
+use io.file
+use core.str
+use core.group
+use systemone.driver
+use systemone.ide
+use systemone.builder
+use systemone.tasks
+
+STEPS = 8
+DONE = "Does the code written so far already do the whole task?"
+DONE_YES = "The code already does everything the task asks; nothing more needs to be added."
+DONE_NO = "The code is still missing something needed to do the task."
+
+Systemone = Box {
+    driver = Driver {},
+    ide = Ide {},
+    tasks = Tasks {},
+    done = 0
+
+    skill solve(index) {
+        @maker = Builder {}
+        @text = tasks.text(index)
+        @expected = tasks.expected(index)
+        maker.learn(text)
+        @number = index + 1
+        driver.log = group.add(driver.log, "\nзадача {number}: {text}")
+        @asked = driver.asked
+        @finished = no
+        @output = ""
+        drum (STEPS) {
+            (finished == no) {
+                maker.step(driver, output)
+                ide.try(maker.code())
+                output = ide.output
+                driver.log = group.add(driver.log, "  [IDE] вывод: «{output}»")
+                @said = driver.judge(maker.state(output), DONE, DONE_YES, DONE_NO)
+                finished = driver.above(said, 5)
+            }
+        }
+        @questions = driver.asked - asked
+        @made = maker.code()
+        @right = (output == expected)
+        @mark = "✗"
+        (right == yes) {
+            mark = "✓"
+            done = done + 1
+        }
+        driver.log = group.add(driver.log, "  код:\n{made}  итог: {mark} вывод «{output}», ждали «{expected}», вопросов {questions}")
+        io.show("{mark} задача {number}: вопросов {questions}, вывод «{output}», ждали «{expected}»")
+        out right
+    }
+
+    skill run() {
+        (ide.prepare() == no) {
+            io.show("нет SALTIC_HOME — собирать нечем: укажи путь к репозиторию языка")
+            out none
+        }
+        io.show("модель: {driver.model}")
+        drum (tasks.total()) {
+            solve(beat)
+        }
+        @total = tasks.total()
+        io.show("решено: {done} из {total}")
+        driver.log = group.add(driver.log, "\nрешено: {done} из {total}")
+        @where = "systemone/results/{driver.model}.txt"
+        file.write(where, str.join(driver.log, "\n"))
+        io.show("протокол: {where}")
+        out none
+    }
+}
+
+program(model) {
+    @way = Systemone {}
+    way.driver.model = model
+    way.run()
+    out none
+}

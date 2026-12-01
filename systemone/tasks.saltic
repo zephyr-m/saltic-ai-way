@@ -1,0 +1,27 @@
+-- tasks — задачи по нарастанию: [текст для модели, ожидаемый вывод]. Модель
+-- понимает английский лучше (tev1 на русском путалась), поэтому текст — по-английски.
+-- Тексты для вывода — в двойных кавычках: builder берёт их как готовые значения.
+--
+-- TASKS — группа задач; Tasks { } — хозяин: total() / text(index) / expected(index)
+
+use core.group
+
+TASKS = [
+    ["Add the numbers 2 and 3 and print the sum on the screen.", "5"],
+    ["Subtract 4 from 10, multiply the difference by 3 and print the result on the screen.", "18"],
+    ["Print the text \"Hello, Saltic\" on the screen.", "Hello, Saltic"]
+]
+
+Tasks = Box {
+    skill total() {
+        out group.count(TASKS)
+    }
+
+    skill text(index) {
+        out group.get(group.get(TASKS, index), 0)
+    }
+
+    skill expected(index) {
+        out group.get(group.get(TASKS, index), 1)
+    }
+}

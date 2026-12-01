@@ -1,0 +1,103 @@
+
+задача 1: Add the numbers 2 and 3 and print the sum on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (1.0)
+  ? What should the new variable be called?
+    → sum  (0.5223603108938721)
+  ? What will the variable sum be equal to?
+    → the sum of two values  (0.6497830672436661)
+  ? First value for sum?
+    → 2  (0.35681537173282085)
+  ? Second value for sum?
+    → 3  (0.23548652547673865)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.3914618248761936
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.9182804670092135)
+  ? Which variable should be printed on the screen?
+    → sum  (1.0)
+  [IDE] вывод: «5»
+  ? Does the code written so far already do the whole task?
+    → 0.8644289659851581
+  код:
+use io
+
+program() {
+    @sum = 2 + 3
+    io.show("{sum}")
+    out none
+}
+  итог: ✓ вывод «5», ждали «5», вопросов 9
+
+задача 2: Subtract 4 from 10, multiply the difference by 3 and print the result on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (1.0)
+  ? What should the new variable be called?
+    → result  (0.7486515165354507)
+  ? What will the variable result be equal to?
+    → the difference of two values (first minus second)  (0.14716551857255777)
+  ? First value for result?
+    → 10  (0.20465229943161878)
+  ? Second value for result?
+    → 3  (0.3343408663100172)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.30868618425369515
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.7491051939883338)
+  ? Which variable should be printed on the screen?
+    → result  (1.0)
+  [IDE] вывод: «7»
+  ? Does the code written so far already do the whole task?
+    → 0.4724067941437403
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.7303048954847016)
+  ? Which variable should be printed on the screen?
+    → result  (1.0)
+  [IDE] вывод: «7
+7»
+  ? Does the code written so far already do the whole task?
+    → 0.5510627568970458
+  код:
+use io
+
+program() {
+    @result = 10 - 3
+    io.show("{result}")
+    io.show("{result}")
+    out none
+}
+  итог: ✗ вывод «7
+7», ждали «18», вопросов 12
+
+задача 3: Print the text "Hello, Saltic" on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (1.0)
+  ? What should the new variable be called?
+    → text  (0.45390607291870094)
+  ? What will the variable text be equal to?
+    → a single value  (0.7491679318554753)
+  ? Which value goes into text?
+    → the text "Hello, Saltic"  (1.0)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.33937290470973935
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.9663207522248132)
+  ? Which variable should be printed on the screen?
+    → text  (1.0)
+  [IDE] вывод: «Hello, Saltic»
+  ? Does the code written so far already do the whole task?
+    → 0.9036496762513941
+  код:
+use io
+
+program() {
+    @text = "Hello, Saltic"
+    io.show("{text}")
+    out none
+}
+  итог: ✓ вывод «Hello, Saltic», ждали «Hello, Saltic», вопросов 8
+
+решено: 2 из 3

@@ -1,0 +1,48 @@
+-- ide — IDE как сервис для модели: собрать код родным компилятором Saltic и
+-- запустить. Компилятор — $SALTIC_HOME/bootstrap/saltic; файлы — в .cache/.
+--
+-- Ide { home, built, output } — built — собралось ли; output — вывод без
+-- последнего «\n» (или причина, почему не собралось)
+-- prepare() -> yes, если SALTIC_HOME задан (иначе собирать нечем)
+-- try(code) -> none — заполняет built и output
+
+use io.file
+use core.str
+use core.group
+use core.process
+
+SOURCE = ".cache/made.saltic"
+BINARY = ".cache/made"
+HEAP = "16777216"
+TARGET = "x86_64"
+
+Ide = Box {
+    home = "",
+    built = no,
+    output = ""
+
+    skill prepare() {
+        @all = process.environment()
+        drum (all) {
+            @line = group.get(all, beat)
+            (str.starts_with(line, "SALTIC_HOME=") == yes) {
+                home = str.slice(line, 12, str.bytes(line))
+            }
+        }
+        out ((home == "") == no)
+    }
+
+    skill try(code) {
+        file.write(SOURCE, code)
+        @compiler = "{home}/bootstrap/saltic"
+        @made = process.capture([compiler, SOURCE, BINARY, HEAP, TARGET], "", [])
+        built = (made.code == 0)
+        (built == no) {
+            output = "the program did not compile"
+            out none
+        }
+        @ran = process.capture([BINARY], "", [])
+        output = str.join(str.lines(ran.output), "\n")
+        out none
+    }
+}

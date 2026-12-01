@@ -1,0 +1,134 @@
+-- builder — код из примитивов: модель выбирает, builder пишет текст. В каждом
+-- месте предлагается только допустимое (вывести — только объявленное), поэтому
+-- синтаксических ошибок не бывает. Значения — числа и тексты из задачи и уже
+-- объявленные переменные; имена — из словаря NAMES.
+--
+-- Builder { task, lines, names, numbers, texts } — task — текст задачи
+-- learn(task) -> none — числа и тексты «в кавычках» из задачи
+-- code() -> текст программы; state(output) -> состояние для модели
+-- step(speaker, output) -> none — одно действие: объявить или вывести
+
+use core.str
+use core.group
+use systemone.driver
+
+NAMES = ["sum", "difference", "product", "result", "greeting", "text"]
+DECLARE = "declare a new variable"
+SHOW = "print the value of a variable on the screen"
+SINGLE = "a single value"
+KINDS = [SINGLE, "the sum of two values", "the difference of two values (first minus second)", "the product of two values"]
+SIGNS = ["", "+", "-", "*"]
+QUOTE = "\""
+
+Builder = Box {
+    task = "",
+    lines = [],
+    names = [],
+    numbers = [],
+    texts = []
+
+    skill learn(text) {
+        task = text
+        @words = str.split(task, " ")
+        drum (words) {
+            @word = group.get(words, beat)
+            (str.bytes(word) > 0) {
+                (str.is_digit(str.get(word, 0)) == yes) {
+                    numbers = group.add(numbers, str.join(str.split(word, ","), ""))
+                }
+            }
+        }
+        @parts = str.split(task, QUOTE)
+        drum (parts) {
+            (beat % 2 == 1) {
+                texts = group.add(texts, group.get(parts, beat))
+            }
+        }
+        out none
+    }
+
+    skill code() {
+        @body = str.join(lines, "\n")
+        out "use io\n\nprogram() \{\n{body}\n    out none\n\}\n"
+    }
+
+    skill state(output) {
+        @body = str.join(lines, "\n")
+        @known = str.join(names, ", ")
+        out "Task: {task}\nCode written so far:\n{body}\nDeclared variables: {known}\nIf the code is run now, it prints: \"{output}\""
+    }
+
+    skill values(speaker, output, instructions, with_texts) {
+        @options = group.concat(numbers, names)
+        @shown = options
+        (with_texts == yes) {
+            drum (texts) {
+                @piece = group.get(texts, beat)
+                options = group.add(options, "{QUOTE}{piece}{QUOTE}")
+                shown = group.add(shown, "the text {QUOTE}{piece}{QUOTE}")
+            }
+        }
+        @index = speaker.choose(state(output), instructions, shown)
+        (index < 0) {
+            out ""
+        }
+        out group.get(options, index)
+    }
+
+    skill declare(speaker, output) {
+        @free = []
+        drum (NAMES) {
+            @name = group.get(NAMES, beat)
+            (group.contains(names, name) == no) {
+                free = group.add(free, name)
+            }
+        }
+        @index = speaker.choose(state(output), "What should the new variable be called?", free)
+        (index < 0) {
+            out none
+        }
+        @name = group.get(free, index)
+        @kind = speaker.choose(state(output), "What will the variable {name} be equal to?", KINDS)
+        (kind == 0) {
+            @single = values(speaker, output, "Which value goes into {name}?", yes)
+            lines = group.add(lines, "    @{name} = {single}")
+        }
+        (kind > 0) {
+            @sign = group.get(SIGNS, kind)
+            @left = values(speaker, output, "First value for {name}?", no)
+            @right = values(speaker, output, "Second value for {name}?", no)
+            lines = group.add(lines, "    @{name} = {left} {sign} {right}")
+        }
+        (kind >= 0) {
+            names = group.add(names, name)
+        }
+        out none
+    }
+
+    skill show(speaker, output) {
+        @index = speaker.choose(state(output), "Which variable should be printed on the screen?", names)
+        (index >= 0) {
+            @name = group.get(names, index)
+            lines = group.add(lines, "    io.show(\"\{{name}\}\")")
+        }
+        out none
+    }
+
+    skill step(speaker, output) {
+        @actions = [DECLARE]
+        (group.count(names) > 0) {
+            actions = group.add(actions, SHOW)
+        }
+        @index = speaker.choose(state(output), "Which action should be done next to complete the task?", actions)
+        (index < 0) {
+            out none
+        }
+        (group.get(actions, index) == DECLARE) {
+            declare(speaker, output)
+        }
+        (group.get(actions, index) == SHOW) {
+            show(speaker, output)
+        }
+        out none
+    }
+}

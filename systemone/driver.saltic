@@ -1,0 +1,104 @@
+-- driver — разговор с моделью решений по /v1/systemone (Ollama на localhost):
+-- модель не пишет текст, она только выбирает. Протокол — строки log.
+--
+-- Driver { model, asked, log } — asked — сколько вопросов задано
+-- choose(state, instructions, options) -> номер варианта; -1 — ответ не прочитан
+-- judge(state, instructions, yes_text, no_text) -> вероятность «да» текстом (0…1)
+-- above(said, digit) -> yes, если число-текст 0…1 не меньше 0.digit
+-- post(state, question) -> json.Value ответа на вопрос «q» (NULL — не прочитан)
+
+use core.str
+use core.num
+use core.group
+use core.process
+use craft.protocols.data.json
+use craft.protocols.data.json.value
+use craft.protocols.data.json.reader
+use craft.protocols.data.json.writer
+
+URL = "http://localhost:11434/v1/systemone"
+
+Driver = Box {
+    model = "",
+    asked = 0,
+    log = [],
+    value_ops = Value {},
+    reader_ops = Reader {},
+    writer_ops = Writer {}
+
+    skill choose(state, instructions, options) {
+        @criteria = []
+        drum (options) {
+            criteria = group.add(criteria, value_ops.field("o{beat}", value_ops.string(group.get(options, beat))))
+        }
+        @question = value_ops.object([
+            value_ops.field("type", value_ops.string("choice")),
+            value_ops.field("instructions", value_ops.string(instructions)),
+            value_ops.field("criteria", value_ops.object(criteria))
+        ])
+        @answer = post(state, question)
+        @choice = value_ops.get(answer, "choice")
+        @sure = value_ops.get(answer, "confidence")
+        drum (options) {
+            (value_ops.string_equal(choice.value, "o{beat}") == yes) {
+                @picked = group.get(options, beat)
+                log = group.add(log, "  ? {instructions}\n    → {picked}  ({sure.value.number})")
+                out beat
+            }
+        }
+        log = group.add(log, "  ? {instructions}\n    → ответ не прочитан")
+        out -1
+    }
+
+    skill judge(state, instructions, yes_text, no_text) {
+        @question = value_ops.object([
+            value_ops.field("type", value_ops.string("noul")),
+            value_ops.field("instructions", value_ops.string(instructions)),
+            value_ops.field("criteria", value_ops.object([
+                value_ops.field("true", value_ops.string(yes_text)),
+                value_ops.field("false", value_ops.string(no_text))
+            ]))
+        ])
+        @answer = post(state, question)
+        @truth = value_ops.get(answer, "noul")
+        @said = truth.value.number
+        log = group.add(log, "  ? {instructions}\n    → {said}")
+        out said
+    }
+
+    skill above(said, digit) {
+        (str.contains(said, "e") == yes) {
+            out no
+        }
+        (str.get(said, 0) == "1") {
+            out yes
+        }
+        (str.bytes(said) > 2) {
+            out (num.digit_value(str.get(said, 2)) >= digit)
+        }
+        out no
+    }
+
+    skill post(state, question) {
+        asked = asked + 1
+        @body = value_ops.object([
+            value_ops.field("model", value_ops.string(model)),
+            value_ops.field("state", value_ops.string(state)),
+            value_ops.field("questions", value_ops.object([value_ops.field("q", question)]))
+        ])
+        @sent = writer_ops.encode(body)
+        @reply = process.capture(["curl", "-s", URL, "-H", "Content-Type: application/json", "-d", sent], "", [])
+        @parsed = reader_ops.parse(reply.output)
+        (parsed.ok == no) {
+            log = group.add(log, "  ответ не JSON: {reply.output}")
+            out value_ops.null_value()
+        }
+        @answers = value_ops.get(parsed.value, "answers")
+        (answers.found == no) {
+            log = group.add(log, "  ответ без answers: {reply.output}")
+            out value_ops.null_value()
+        }
+        @answer = value_ops.get(answers.value, "q")
+        out answer.value
+    }
+}
