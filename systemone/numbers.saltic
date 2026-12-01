@@ -1,0 +1,98 @@
+-- numbers — дробные для полигона: разбор десятичной записи JSON ("-0.0123",
+-- "1.5e-05") и экспонента. В языке их пока нет (core.fraction — только
+-- запись text и тригонометрия); нужны, чтобы из логарифмов вероятностей
+-- llama-server получить вероятности, как у авторов JevK5.
+--
+-- Numbers {} — хозяин: read(text) -> дробное; exp(x) -> e^x (x — дробное):
+-- x делится пополам, пока |x| > 0.5, ряд Тейлора, потом столько же раз в квадрат
+
+use core.str
+use core.num
+use core.fraction
+
+TERMS = 14
+HALVINGS = 64
+
+Numbers = Box {
+    skill read(text) {
+        @value = 0.0
+        @negative = no
+        @scale = 1.0
+        @after_dot = no
+        @power = 0
+        @power_negative = no
+        @in_power = no
+        drum (str.bytes(text)) {
+            @ch = str.get(text, beat)
+            (ch == "-") {
+                (in_power == yes) {
+                    power_negative = yes
+                }
+                (in_power == no) {
+                    negative = yes
+                }
+            }
+            (ch == ".") {
+                after_dot = yes
+            }
+            (ch == "e") {
+                in_power = yes
+            }
+            (ch == "E") {
+                in_power = yes
+            }
+            (str.is_digit(ch) == yes) {
+                @digit = num.digit_value(ch)
+                (in_power == yes) {
+                    power = power * 10 + digit
+                }
+                (in_power == no) {
+                    (after_dot == yes) {
+                        scale = scale / 10.0
+                        value = value + fraction.from(digit) * scale
+                    }
+                    (after_dot == no) {
+                        value = value * 10.0 + fraction.from(digit)
+                    }
+                }
+            }
+        }
+        drum (power) {
+            (power_negative == yes) {
+                value = value / 10.0
+            }
+            (power_negative == no) {
+                value = value * 10.0
+            }
+        }
+        (negative == yes) {
+            out 0.0 - value
+        }
+        out value
+    }
+
+    skill exp(x) {
+        @small = x
+        @halved = 0
+        drum (HALVINGS) {
+            ((small > 0.5) == yes) {
+                small = small / 2.0
+                halved = halved + 1
+            }
+            ((small < -0.5) == yes) {
+                small = small / 2.0
+                halved = halved + 1
+            }
+        }
+        @sum = 1.0
+        @term = 1.0
+        drum (TERMS) {
+            term = term * small / fraction.from(beat + 1)
+            sum = sum + term
+        }
+        drum (halved) {
+            sum = sum * sum
+        }
+        out sum
+    }
+}

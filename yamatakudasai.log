@@ -2,3 +2,9 @@
   путь: Saltic.conclude@CHECKING · soul/toolchains/saltic/main.saltic:171 ← Saltic.conclude · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:226 ← program · soul/toolchains/saltic/main.saltic:245
 13:55:36 UTC  ошибка: CheckFailed
   путь: Saltic.conclude@CHECKING · soul/toolchains/saltic/main.saltic:171 ← Saltic.conclude · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:226 ← program · soul/toolchains/saltic/main.saltic:245
+14:00:23 UTC  ошибка: CheckFailed
+  путь: Saltic.conclude@CHECKING · soul/toolchains/saltic/main.saltic:171 ← Saltic.conclude · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:226 ← program · soul/toolchains/saltic/main.saltic:245
+14:00:31 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:00:37 UTC  ошибка: CheckFailed
+  путь: Saltic.conclude@CHECKING · soul/toolchains/saltic/main.saltic:171 ← Saltic.conclude · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:226 ← program · soul/toolchains/saltic/main.saltic:245

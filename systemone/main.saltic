@@ -77,7 +77,8 @@ Systemone = Box {
         @total = tasks.total()
         io.show("решено: {done} из {total}")
         driver.log = group.add(driver.log, "\nрешено: {done} из {total}")
-        @where = "systemone/results/{driver.model}.txt"
+        @plain = str.join(str.split(driver.model, "/"), "-")
+        @where = "systemone/results/{plain}.txt"
         file.write(where, str.join(driver.log, "\n"))
         io.show("протокол: {where}")
         out none

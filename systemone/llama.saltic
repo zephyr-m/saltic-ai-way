@@ -1,0 +1,140 @@
+-- llama — модель решений через llama-server (JevK5: Ollama её /v1/systemone не
+-- отдаёт). Формат — как у клиента авторов (github allebee/jevk5, prompt.py и
+-- gguf.py, v0.3.3): чат с системной строкой, в user — JSON {evidence, criterion,
+-- options [{letter, description}]} с разделителями ", " и ": "; варианты — буквы
+-- A…P; ответ — логарифмы вероятностей первой буквы (/tokenize, затем /completion,
+-- n_predict 1, n_probs 40); буква вне top — минимум минус 2; softmax по буквам
+-- вариантов с температурой 1.22 (карточка модели, 4B v0.3). Дробные в группах не
+-- хранятся: из группы они достаются как number, поэтому считается проходами.
+--
+-- Llama { best } — best — номер самого вероятного варианта после probabilities;
+-- probabilities(state, criterion, descriptions) -> группа вероятностей текстом
+-- по вариантам (сумма 1); [] — сервер не ответил или ответ не прочитан
+
+use core.str
+use core.group
+use core.fraction
+use core.process
+use craft.protocols.data.json
+use craft.protocols.data.json.value
+use craft.protocols.data.json.reader
+use craft.protocols.data.json.writer
+use systemone.numbers
+
+SERVER = "http://127.0.0.1:8095"
+LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P"]
+SYSTEM = "Apply the supplied criterion to the supplied evidence. Choose exactly one listed option. Respond with only its uppercase letter, with no explanation or reasoning."
+
+MISSING = 2.0
+
+Llama = Box {
+    best = 0,
+    value_ops = Value {},
+    reader_ops = Reader {},
+    writer_ops = Writer {},
+    numbers_ops = Numbers {}
+
+    skill quoted(text) {
+        out writer_ops.encode(value_ops.string(text))
+    }
+
+    skill prompt(state, criterion, descriptions) {
+        @options = []
+        drum (descriptions) {
+            @letter = quoted(group.get(LETTERS, beat))
+            @about = quoted(group.get(descriptions, beat))
+            options = group.add(options, "\{\"letter\": {letter}, \"description\": {about}\}")
+        }
+        @joined = str.join(options, ", ")
+        @evidence = quoted(state)
+        @asked = quoted(criterion)
+        @user = "\{\"evidence\": {evidence}, \"criterion\": {asked}, \"options\": [{joined}]\}"
+        out "<|im_start|>system\n{SYSTEM}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    }
+
+    skill call(path, body) {
+        @sent = writer_ops.encode(body)
+        @reply = process.capture(["curl", "-s", "{SERVER}{path}", "-H", "Content-Type: application/json", "-d", sent], "", [])
+        out reader_ops.parse(reply.output)
+    }
+
+    skill probabilities(state, criterion, descriptions) {
+        @tokenized = call("/tokenize", value_ops.object([
+            value_ops.field("content", value_ops.string(prompt(state, criterion, descriptions))),
+            value_ops.field("add_special", value_ops.answer_value(no)),
+            value_ops.field("parse_special", value_ops.answer_value(yes))
+        ]))
+        (tokenized.ok == no) {
+            out []
+        }
+        @tokens = value_ops.get(tokenized.value, "tokens")
+        @completed = call("/completion", value_ops.object([
+            value_ops.field("prompt", tokens.value),
+            value_ops.field("n_predict", value_ops.number(1)),
+            value_ops.field("n_probs", value_ops.number(40)),
+            value_ops.field("temperature", value_ops.number(0)),
+            value_ops.field("cache_prompt", value_ops.answer_value(no))
+        ]))
+        (completed.ok == no) {
+            out []
+        }
+        @steps = value_ops.get(completed.value, "completion_probabilities")
+        (steps.found == no) {
+            out []
+        }
+        @top = value_ops.get(group.get(steps.value.items, 0), "top_logprobs")
+        @seen = top.value.items
+        @lowest = 0.0
+        drum (seen) {
+            @number = read_logprob(group.get(seen, beat))
+            (number < lowest) {
+                lowest = number
+            }
+        }
+        @floor = lowest - MISSING
+        @peak = letter_logprob(seen, group.get(LETTERS, 0), floor)
+        drum (descriptions) {
+            @log = letter_logprob(seen, group.get(LETTERS, beat), floor)
+            (log > peak) {
+                peak = log
+            }
+        }
+        @total = 0.0
+        drum (descriptions) {
+            total = total + weight(seen, beat, floor, peak)
+        }
+        @texts = []
+        @most = 0.0
+        best = 0
+        drum (descriptions) {
+            @share = weight(seen, beat, floor, peak) / total
+            (share > most) {
+                most = share
+                best = beat
+            }
+            texts = group.add(texts, fraction.text(share))
+        }
+        out texts
+    }
+
+    skill read_logprob(entry) {
+        @logprob = value_ops.get(entry, "logprob")
+        out numbers_ops.read(logprob.value.number)
+    }
+
+    skill letter_logprob(seen, letter, floor) {
+        drum (seen) {
+            @entry = group.get(seen, beat)
+            @token = value_ops.get(entry, "token")
+            (value_ops.string_equal(token.value, letter) == yes) {
+                out read_logprob(entry)
+            }
+        }
+        out floor
+    }
+
+    skill weight(seen, index, floor, peak) {
+        @gap = letter_logprob(seen, group.get(LETTERS, index), floor) - peak
+        out numbers_ops.exp(gap / 1.22)
+    }
+}

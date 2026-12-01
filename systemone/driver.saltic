@@ -1,5 +1,9 @@
--- driver — разговор с моделью решений по /v1/systemone (Ollama на localhost):
--- модель не пишет текст, она только выбирает. Протокол — строки log.
+-- driver — разговор с моделью решений: /v1/systemone у Ollama, а модель "jevk5" —
+-- через llama-server (systemone.llama, формат авторов JevK5):
+-- модель не пишет текст, она только выбирает. Модель с «/» в имени (liquid/d1.3-ultra)
+-- — облако OpenRouter того же /systemone; ключ — заголовок «Authorization: Bearer …»
+-- в ~/.config/openrouter/header, curl читает его сам (-H @файл), ключа нет в командах.
+-- Протокол — строки log.
 --
 -- Driver { model, asked, log } — asked — сколько вопросов задано
 -- choose(state, instructions, options) -> номер варианта; -1 — ответ не прочитан
@@ -7,6 +11,7 @@
 -- judge(state, instructions, yes_text, no_text) -> вероятность «да» текстом (0…1)
 -- above(said, digit) -> yes, если число-текст 0…1 не меньше 0.digit
 -- post(state, question) -> json.Value ответа на вопрос «q» (NULL — не прочитан)
+-- home() -> $HOME (для файла с ключом)
 
 use core.str
 use core.num
@@ -17,7 +22,12 @@ use craft.protocols.data.json.value
 use craft.protocols.data.json.reader
 use craft.protocols.data.json.writer
 
+use systemone.llama
+
 URL = "http://localhost:11434/v1/systemone"
+LLAMA = "jevk5"
+CLOUD = "https://openrouter.ai/api/v1/systemone"
+HEADER = ".config/openrouter/header"
 
 Driver = Box {
     model = "",
@@ -25,9 +35,27 @@ Driver = Box {
     log = [],
     value_ops = Value {},
     reader_ops = Reader {},
-    writer_ops = Writer {}
+    writer_ops = Writer {},
+    llama_ops = Llama {}
+
+    skill choose_llama(state, instructions, options) {
+        asked = asked + 1
+        @probabilities = llama_ops.probabilities(state, instructions, options)
+        (group.count(probabilities) == 0) {
+            log = group.add(log, "  ? {instructions}\n    → llama-server не ответил")
+            out -1
+        }
+        @index = llama_ops.best
+        @picked = group.get(options, index)
+        @sure = group.get(probabilities, index)
+        log = group.add(log, "  ? {instructions}\n    → {picked}  ({sure})")
+        out index
+    }
 
     skill choose(state, instructions, options) {
+        (model == LLAMA) {
+            out choose_llama(state, instructions, options)
+        }
         @criteria = []
         drum (options) {
             criteria = group.add(criteria, value_ops.field("o{beat}", value_ops.string(group.get(options, beat))))
@@ -56,6 +84,17 @@ Driver = Box {
     }
 
     skill judge(state, instructions, yes_text, no_text) {
+        (model == LLAMA) {
+            asked = asked + 1
+            @both = llama_ops.probabilities(state, instructions, ["true: {yes_text}", "false: {no_text}"])
+            (group.count(both) == 0) {
+                log = group.add(log, "  ? {instructions}\n    → llama-server не ответил")
+                out "0"
+            }
+            @truth = group.get(both, 0)
+            log = group.add(log, "  ? {instructions}\n    → {truth}")
+            out truth
+        }
         @question = value_ops.object([
             value_ops.field("type", value_ops.string("noul")),
             value_ops.field("instructions", value_ops.string(instructions)),
@@ -84,6 +123,17 @@ Driver = Box {
         out no
     }
 
+    skill home() {
+        @all = process.environment()
+        drum (all) {
+            @line = group.get(all, beat)
+            (str.starts_with(line, "HOME=") == yes) {
+                out str.slice(line, 5, str.bytes(line))
+            }
+        }
+        out ""
+    }
+
     skill post(state, question) {
         asked = asked + 1
         @body = value_ops.object([
@@ -92,7 +142,12 @@ Driver = Box {
             value_ops.field("questions", value_ops.object([value_ops.field("q", question)]))
         ])
         @sent = writer_ops.encode(body)
-        @reply = process.capture(["curl", "-s", URL, "-H", "Content-Type: application/json", "-d", sent], "", [])
+        @command = ["curl", "-s", URL, "-H", "Content-Type: application/json", "-d", sent]
+        (str.contains(model, "/") == yes) {
+            @where = home()
+            command = ["curl", "-s", CLOUD, "-H", "Content-Type: application/json", "-H", "@{where}/{HEADER}", "-d", sent]
+        }
+        @reply = process.capture(command, "", [])
         @parsed = reader_ops.parse(reply.output)
         (parsed.ok == no) {
             log = group.add(log, "  ответ не JSON: {reply.output}")
