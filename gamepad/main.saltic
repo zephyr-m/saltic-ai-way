@@ -26,7 +26,7 @@ use craft.protocols.data.json.reader
 use craft.protocols.data.json.writer
 
 BOX = ".cache/salticide/pad"
-BUTTONS = ["up", "down", "left", "right", "A", "B", "X", "Y", "LB", "RB", "LT", "RT", "start", "select", "L3", "R3"]
+BUTTONS = ["up", "down", "left", "right", "A", "B", "X", "Y", "LB", "RB", "LT", "RT", "start", "select", "L3", "R3", "LT+RT"]
 WAIT = 5000
 NAP = 50
 VERSION = "2025-06-18"
@@ -88,7 +88,7 @@ Gamepad = Box {
         @button = value_ops.object([value_ops.field("type", value_ops.string("string")), value_ops.field("enum", value_ops.array(keys))])
         @shaped = value_ops.object([value_ops.field("type", value_ops.string("object")), value_ops.field("properties", value_ops.object([value_ops.field("button", button), value_ops.field("text", value_ops.object([value_ops.field("type", value_ops.string("string"))])), value_ops.field("agent", value_ops.object([value_ops.field("type", value_ops.string("string"))]))])), value_ops.field("required", value_ops.array([value_ops.string("button")]))])
         out value_ops.array([
-            tool("gamepad", "Нажать кнопку геймпада в программе Saltic. up / down / left / right — переставить фокус на соседнюю кнопку экрана в ту сторону; A — нажать кнопку в фокусе; B — назад (закрыть меню, окно мастера); LB / RB — соседняя вкладка; LT / RT — прокрутка там, где фокус; start — меню программы; Y — поиск файла: набранное — поле text (в любой следующий вызов). agent — твоё имя (латиницей, одно слово): у каждого агента свой вид программы, свой фокус и свои вкладки, человеку не мешаешь; без agent — водишь вид человека. Ответ — где сейчас фокус и что вокруг: app, focus \{id, role, name, state\}, up / down / left / right — что будет в фокусе после шага в ту сторону («—» — туда некуда), note — что случилось.", shaped)
+            tool("gamepad", "Нажать кнопку геймпада в программе Saltic. up / down / left / right — переставить фокус на соседнюю кнопку экрана в ту сторону; A — нажать кнопку в фокусе; B — назад (закрыть меню, окно мастера); LB / RB — соседняя вкладка; LT / RT — прокрутка там, где фокус; LT+RT — оба курка вместе (сочетание: что делает — скажет программа); start — меню программы; Y — поиск файла: набранное — поле text (в любой следующий вызов). agent — твоё имя (латиницей, одно слово): у каждого агента свой вид программы, свой фокус и свои вкладки, человеку не мешаешь; без agent — водишь вид человека. Ответ — где сейчас фокус и что вокруг: app, focus \{id, role, name, state\}, up / down / left / right — что будет в фокусе после шага в ту сторону («—» — туда некуда), note — что случилось.", shaped)
         ])
     }
 
