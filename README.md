@@ -21,3 +21,17 @@ SALTIC_HOME=~/dev/rnd/saltic .cache/systemone tev1:0.8b
 |---|---|---|---|---|
 | tev1:0.8b | ✓ | ✗ взяла 10−3, вывела дважды | ✓ | 01.12.2026 |
 | tev1:0.8b + геймпад (кнопка «убрать») | ✓ | ✗ то же: «убрать» видит, не жмёт | ✓ | 01.12.2026 |
+
+## gamepad
+
+MCP-сервер протокола «геймпад» (`saltic/docs/protocols/GAMEPAD.md`): модель водит
+программу Saltic только двумя инструментами — `gamepad_pad` (какие кнопки сейчас есть,
+до 8 за раз, страницы next/previous) и `gamepad_press` (нажать по id). Транспорт — почтовый
+ящик программы `~/.cache/salticide/pad/` (пока у языка нет слушающего сокета). Первая
+программа с ящиком — SalticIDE.
+
+```
+SALTIC_HOME=~/dev/rnd/saltic ~/dev/rnd/saltic/bootstrap/saltic gamepad/main.saltic .cache/gamepad 67108864 x86_64
+install -Dm755 .cache/gamepad ~/.local/bin/saltic-gamepad
+claude mcp add saltic-gamepad -- ~/.local/bin/saltic-gamepad
+```

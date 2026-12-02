@@ -3,7 +3,8 @@
 -- синтаксических ошибок не бывает. Значения — числа и тексты из задачи и уже
 -- объявленные переменные; имена — из словаря NAMES.
 --
--- Builder { task, lines, names, numbers, texts } — task — текст задачи
+-- Builder { task, lines, names, numbers, texts, removed } — task — текст задачи;
+--     removed — строки, убранные как неверные (модель видит их, чтобы не ходить по кругу)
 -- learn(task) -> none — числа и тексты «в кавычках» из задачи
 -- code() -> текст программы; state(output) -> состояние для модели
 -- step(speaker, output) -> none — одно нажатие геймпада: объявить, вывести или
@@ -28,7 +29,8 @@ Builder = Box {
     lines = [],
     names = [],
     numbers = [],
-    texts = []
+    texts = [],
+    removed = []
 
     skill learn(text) {
         task = text
@@ -58,7 +60,8 @@ Builder = Box {
     skill state(output) {
         @body = str.join(lines, "\n")
         @known = str.join(names, ", ")
-        out "Task: {task}\nCode written so far:\n{body}\nDeclared variables: {known}\nIf the code is run now, it prints: \"{output}\""
+        @wrong = str.join(removed, "; ")
+        out "Task: {task}\nCode written so far:\n{body}\nDeclared variables: {known}\nIf the code is run now, it prints: \"{output}\"\nLines already removed earlier as wrong (do not write them again): {wrong}"
     }
 
     skill values(speaker, output, instructions, with_texts) {
@@ -135,6 +138,7 @@ Builder = Box {
             }
         }
         @count = group.count(lines)
+        removed = group.add(removed, line)
         lines = group.concat(group.slice(lines, 0, index), group.slice(lines, index + 1, count))
         out none
     }

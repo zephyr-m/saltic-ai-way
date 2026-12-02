@@ -1,95 +1,145 @@
 
 задача 1: Add the numbers 2 and 3 and print the sum on the screen.
   ? Which action should be done next to complete the task?
-    → declare a new variable  (1.0)
+    → declare a new variable  (единственная кнопка — без вопроса)
   ? What should the new variable be called?
-    → sum  (0.5223603108938721)
+    → sum  (0.559212027032699)
   ? What will the variable sum be equal to?
-    → the sum of two values  (0.6497830672436661)
+    → the sum of two values  (0.612149786659585)
   ? First value for sum?
-    → 2  (0.35681537173282085)
+    → 2  (0.3493064368524612)
   ? Second value for sum?
-    → 3  (0.23548652547673865)
+    → 2  (0.0065325761400854)
   [IDE] вывод: «»
   ? Does the code written so far already do the whole task?
-    → 0.3914618248761936
+    → 0.12788048878471664
   ? Which action should be done next to complete the task?
-    → print the value of a variable on the screen  (0.9063780236976644)
+    → print the value of a variable on the screen  (0.5522455825024706)
   ? Which variable should be printed on the screen?
     → sum  (1.0)
-  [IDE] вывод: «5»
+  [IDE] вывод: «4»
   ? Does the code written so far already do the whole task?
-    → 0.8644289659851581
+    → 0.418035529280796
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.48251852644172694)
+  ? Which variable should be printed on the screen?
+    → sum  (1.0)
+  [IDE] вывод: «4
+4»
+  ? Does the code written so far already do the whole task?
+    → 0.3861361833870816
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.15998565072853496)
+  ? Which variable should be printed on the screen?
+    → sum  (1.0)
+  [IDE] вывод: «4
+4
+4»
+  ? Does the code written so far already do the whole task?
+    → 0.41493774032163344
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (0.10433731406501166)
+  ? What should the new variable be called?
+    → result  (0.9191780554659198)
+  ? What will the variable result be equal to?
+    → a single value  (0.3349704876695534)
+  ? Which value goes into result?
+    → sum  (0.5917340456596273)
+  [IDE] вывод: «4
+4
+4»
+  ? Does the code written so far already do the whole task?
+    → 0.4293985252086004
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.22055254034962532)
+  ? Which variable should be printed on the screen?
+    → sum  (0.0832306228676265)
+  [IDE] вывод: «4
+4
+4
+4»
+  ? Does the code written so far already do the whole task?
+    → 0.4591817519921419
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.11216503660823159)
+  ? Which variable should be printed on the screen?
+    → sum  (0.22831709909090114)
+  [IDE] вывод: «4
+4
+4
+4
+4»
+  ? Does the code written so far already do the whole task?
+    → 0.5110179228508503
   код:
 use io
 
 program() {
-    @sum = 2 + 3
+    @sum = 2 + 2
+    io.show("{sum}")
+    io.show("{sum}")
+    io.show("{sum}")
+    @result = sum
+    io.show("{sum}")
     io.show("{sum}")
     out none
 }
-  итог: ✓ вывод «5», ждали «5», вопросов 9
+  итог: ✗ вывод «4
+4
+4
+4
+4», ждали «5», вопросов 25
 
 задача 2: Subtract 4 from 10, multiply the difference by 3 and print the result on the screen.
   ? Which action should be done next to complete the task?
-    → declare a new variable  (1.0)
+    → declare a new variable  (единственная кнопка — без вопроса)
   ? What should the new variable be called?
-    → result  (0.7486515165354507)
+    → result  (0.7200978775305866)
   ? What will the variable result be equal to?
-    → the difference of two values (first minus second)  (0.14716551857255777)
+    → the product of two values  (0.1523339514536449)
   ? First value for result?
-    → 10  (0.20465229943161878)
+    → 10  (0.18713854295612664)
   ? Second value for result?
-    → 3  (0.3343408663100172)
+    → 3  (0.39169904788015725)
   [IDE] вывод: «»
   ? Does the code written so far already do the whole task?
-    → 0.30868618425369515
+    → 0.2107231600546248
   ? Which action should be done next to complete the task?
-    → print the value of a variable on the screen  (0.7146345285166291)
+    → print the value of a variable on the screen  (0.6681537388919621)
   ? Which variable should be printed on the screen?
     → result  (1.0)
-  [IDE] вывод: «7»
+  [IDE] вывод: «30»
   ? Does the code written so far already do the whole task?
-    → 0.4724067941437403
-  ? Which action should be done next to complete the task?
-    → print the value of a variable on the screen  (0.6263605975585679)
-  ? Which variable should be printed on the screen?
-    → result  (1.0)
-  [IDE] вывод: «7
-7»
-  ? Does the code written so far already do the whole task?
-    → 0.5510627568970458
+    → 0.6833505652629396
   код:
 use io
 
 program() {
-    @result = 10 - 3
-    io.show("{result}")
+    @result = 10 * 3
     io.show("{result}")
     out none
 }
-  итог: ✗ вывод «7
-7», ждали «18», вопросов 12
+  итог: ✗ вывод «30», ждали «18», вопросов 8
 
 задача 3: Print the text "Hello, Saltic" on the screen.
   ? Which action should be done next to complete the task?
-    → declare a new variable  (1.0)
+    → declare a new variable  (единственная кнопка — без вопроса)
   ? What should the new variable be called?
-    → text  (0.45390607291870094)
+    → text  (0.44473996780860126)
   ? What will the variable text be equal to?
-    → a single value  (0.7491679318554753)
+    → a single value  (0.751232169613559)
   ? Which value goes into text?
     → the text "Hello, Saltic"  (1.0)
   [IDE] вывод: «»
   ? Does the code written so far already do the whole task?
-    → 0.33937290470973935
+    → 0.2403306732154975
   ? Which action should be done next to complete the task?
-    → print the value of a variable on the screen  (0.948773640619062)
+    → print the value of a variable on the screen  (0.8611837071229245)
   ? Which variable should be printed on the screen?
     → text  (1.0)
   [IDE] вывод: «Hello, Saltic»
   ? Does the code written so far already do the whole task?
-    → 0.9036496762513941
+    → 0.8751846460141585
   код:
 use io
 
@@ -98,6 +148,6 @@ program() {
     io.show("{text}")
     out none
 }
-  итог: ✓ вывод «Hello, Saltic», ждали «Hello, Saltic», вопросов 8
+  итог: ✓ вывод «Hello, Saltic», ждали «Hello, Saltic», вопросов 7
 
-решено: 2 из 3
+решено: 1 из 3

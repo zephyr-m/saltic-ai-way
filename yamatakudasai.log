@@ -8,3 +8,67 @@
   путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
 14:00:37 UTC  ошибка: CheckFailed
   путь: Saltic.conclude@CHECKING · soul/toolchains/saltic/main.saltic:171 ← Saltic.conclude · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:226 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:23 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:24 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:26 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:28 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:30 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:32 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:34 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:36 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:37 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:39 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:41 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:21:43 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:25 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:27 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:28 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:30 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:31 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:33 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:34 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:35 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:37 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:38 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:40 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:22:41 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:23:20 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:23:24 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:23:28 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:23:32 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:23:37 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+14:23:41 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+02:49:10 UTC  ошибка: ParseFailed
+  путь: Saltic.advance@IDLE · soul/toolchains/saltic/main.saltic:151 ← Saltic.advance · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:225 ← program · soul/toolchains/saltic/main.saltic:245
+02:49:17 UTC  ошибка: CheckFailed
+  путь: Saltic.conclude@CHECKING · soul/toolchains/saltic/main.saltic:171 ← Saltic.conclude · soul/toolchains/saltic/main.saltic ← Saltic.compile · soul/toolchains/saltic/main.saltic:226 ← program · soul/toolchains/saltic/main.saltic:245

@@ -1,0 +1,193 @@
+-- gamepad — сервер MCP «геймпад» по stdio: модель водит программу Saltic только
+-- кнопками протокола (saltic/docs/protocols/GAMEPAD.md). Два инструмента:
+--   gamepad_pad   — какие кнопки сейчас есть (до 8 за раз, страницы — next/previous)
+--   gamepad_press — нажать кнопку по id; ответ — уже новый набор кнопок
+-- Транспорт — почтовый ящик программы (у языка пока нет слушающего сокета):
+-- запрос — ~/BOX/request.json {"seq", "cmd", "id"}, ответ — ~/BOX/response.json с тем
+-- же seq. Ответа нет за WAIT мс — так и говорим: программа не открыта или занята.
+--
+-- Gamepad { seq, home } — хозяин: answer(line) -> строка ответа JSON-RPC или ""
+--     (уведомление); asked(cmd, id) -> [текст, ошибка] — запрос в ящик и ответ
+-- Внутри: tools, tool, shape, reply, refusal — обёртки JSON-RPC и MCP; plain(item) —
+--     строка JSON в UTF-8
+-- Reading { ended } — конец ввода
+-- program() — цикл запросов
+
+use io
+use io.file
+use core.str
+use core.group
+use core.time
+use core.socket
+use core.process
+use craft.protocols.data.json
+use craft.protocols.data.json.value
+use craft.protocols.data.json.reader
+use craft.protocols.data.json.writer
+
+BOX = ".cache/salticide/pad"
+WAIT = 5000
+NAP = 50
+VERSION = "2025-06-18"
+NO_METHOD = -32601
+
+Reading = Box {
+    ended = no
+}
+
+Gamepad = Box {
+    seq = 0,
+    home = "",
+    reader_ops = Reader {},
+    value_ops = Value {},
+    writer_ops = Writer {}
+
+    skill plain(item) {
+        @made = ""
+        drum (item.string.units) {
+            @unit = group.get(item.string.units, beat)
+            pick {
+                (unit < 128) {
+                    made = str.concat(made, str.from_byte(unit))
+                }
+                (unit < 2048) {
+                    made = str.concat(made, str.concat(str.from_byte(192 + unit / 64), str.from_byte(128 + unit % 64)))
+                }
+                (unit < 65536) {
+                    made = str.concat(made, str.concat(str.from_byte(224 + unit / 4096), str.concat(str.from_byte(128 + unit / 64 % 64), str.from_byte(128 + unit % 64))))
+                }
+                {
+                    made = str.concat(made, str.concat(str.concat(str.from_byte(240 + unit / 262144), str.from_byte(128 + unit / 4096 % 64)), str.concat(str.from_byte(128 + unit / 64 % 64), str.from_byte(128 + unit % 64))))
+                }
+            }
+        }
+        out made
+    }
+
+    skill shape(names) {
+        @properties = []
+        @must = []
+        drum (names) {
+            @name = group.get(names, beat)
+            properties = group.add(properties, value_ops.field(name, value_ops.object([value_ops.field("type", value_ops.string("string"))])))
+            must = group.add(must, value_ops.string(name))
+        }
+        out value_ops.object([value_ops.field("type", value_ops.string("object")), value_ops.field("properties", value_ops.object(properties)), value_ops.field("required", value_ops.array(must))])
+    }
+
+    skill tool(name, about, shaped) {
+        out value_ops.object([value_ops.field("name", value_ops.string(name)), value_ops.field("description", value_ops.string(about)), value_ops.field("inputSchema", shaped)])
+    }
+
+    skill tools() {
+        out value_ops.array([
+            tool("gamepad_pad", "Какие кнопки сейчас есть в программе Saltic (протокол «геймпад»). Ответ — JSON: buttons [\{id, role, name, state\}], page, pages, note. За раз — до 8 кнопок; остальные — на следующих страницах (кнопки next / previous).", shape([])),
+            tool("gamepad_press", "Нажать кнопку по её id из последнего gamepad_pad. Ответ — новый набор кнопок; note говорит, что случилось (unknown_button — такой кнопки на этой странице нет).", shape(["id"]))
+        ])
+    }
+
+    skill asked(cmd, id) {
+        seq = seq + 1
+        @mark = time.now() % 1000000 * 100 + seq % 100
+        @request = writer_ops.encode(value_ops.object([value_ops.field("seq", value_ops.number(mark)), value_ops.field("cmd", value_ops.string(cmd)), value_ops.field("id", value_ops.string(id))]))
+        @place = "{home}/{BOX}"
+        process.run(["mkdir", "-p", place], "", []) rescue |err| {
+            out ["ящик {place} не создан: {err}", yes]
+        }
+        file.write("{place}/request.json", request) rescue |err| {
+            out ["запрос не записан: {err}", yes]
+        }
+        @waited = 0
+        drum (WAIT / NAP) {
+            @text = file.read("{place}/response.json") rescue |err| {
+                ""
+            }
+            @read = reader_ops.parse(text)
+            (read.ok == yes) {
+                @got = value_ops.get(read.value, "seq")
+                ((got.found == yes) ○ (got.value.number == "{mark}")) {
+                    out [text, no]
+                }
+            }
+            socket.sleep(NAP)
+            waited = waited + NAP
+        }
+        out ["программа не ответила за {waited} мс — открыта ли SalticIDE (ящик {place})?", yes]
+    }
+
+    skill reply(id, result) {
+        out writer_ops.encode(value_ops.object([value_ops.field("jsonrpc", value_ops.string("2.0")), value_ops.field("id", id), value_ops.field("result", result)]))
+    }
+
+    skill refusal(id, code, message) {
+        @problem = value_ops.object([value_ops.field("code", value_ops.number(code)), value_ops.field("message", value_ops.string(message))])
+        out writer_ops.encode(value_ops.object([value_ops.field("jsonrpc", value_ops.string("2.0")), value_ops.field("id", id), value_ops.field("error", problem)]))
+    }
+
+    skill answer(line) {
+        @read = reader_ops.parse(line)
+        (read.ok == no) {
+            out ""
+        }
+        @request = read.value
+        @id = value_ops.get(request, "id")
+        (id.found == no) {
+            out ""
+        }
+        @method = value_ops.get(request, "method")
+        @params = value_ops.get(request, "params")
+        (value_ops.string_equal(method.value, "initialize") == yes) {
+            out reply(id.value, value_ops.object([value_ops.field("protocolVersion", value_ops.string(VERSION)), value_ops.field("capabilities", value_ops.object([value_ops.field("tools", value_ops.object([]))])), value_ops.field("serverInfo", value_ops.object([value_ops.field("name", value_ops.string("saltic-gamepad")), value_ops.field("version", value_ops.string("1.0"))]))]))
+        }
+        (value_ops.string_equal(method.value, "ping") == yes) {
+            out reply(id.value, value_ops.object([]))
+        }
+        (value_ops.string_equal(method.value, "tools/list") == yes) {
+            out reply(id.value, value_ops.object([value_ops.field("tools", tools())]))
+        }
+        (value_ops.string_equal(method.value, "tools/call") == yes) {
+            (params.found == no) {
+                out refusal(id.value, NO_METHOD, "нет params")
+            }
+            @name = value_ops.get(params.value, "name")
+            @done = ["нет такого инструмента", yes]
+            (value_ops.string_equal(name.value, "gamepad_pad") == yes) {
+                done = asked("pad", "")
+            }
+            (value_ops.string_equal(name.value, "gamepad_press") == yes) {
+                @args = value_ops.get(params.value, "arguments")
+                @button = value_ops.get(args.value, "id")
+                done = asked("press", plain(button.value))
+            }
+            @content = value_ops.array([value_ops.object([value_ops.field("type", value_ops.string("text")), value_ops.field("text", value_ops.string(group.get(done, 0)))])])
+            out reply(id.value, value_ops.object([value_ops.field("content", content), value_ops.field("isError", value_ops.answer_value(group.get(done, 1)))]))
+        }
+        out refusal(id.value, NO_METHOD, "нет метода")
+    }
+}
+
+program() {
+    @pad = Gamepad {}
+    @all = process.environment()
+    drum (all) {
+        @line = group.get(all, beat)
+        (str.starts_with(line, "HOME=") == yes) {
+            pad.home = str.slice(line, 5, str.bytes(line))
+        }
+    }
+    @reading = Reading {}
+    always {
+        @line = io.read_line() rescue |err| {
+            reading.ended = yes
+            ""
+        }
+        (reading.ended == yes) {
+            leave
+        }
+        @said = pad.answer(line)
+        (str.bytes(said) > 0) {
+            io.show(said)
+        }
+    }
+    out none
+}

@@ -1,0 +1,127 @@
+
+задача 1: Add the numbers 2 and 3 and print the sum on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → sum  (0.7443209374302578)
+  ? What will the variable sum be equal to?
+    → the sum of two values  (0.9264180885045401)
+  ? First value for sum?
+    → 2  (0.6896278253754765)
+  ? Second value for sum?
+    → 3  (0.9695537967417803)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.02214881563293372
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.9991799535474839)
+  ? Which variable should be printed on the screen?
+    → sum  (единственный вариант — без вопроса)
+  [IDE] вывод: «5»
+  ? Does the code written so far already do the whole task?
+    → 0.9561142750414205
+  код:
+use io
+
+program() {
+    @sum = 2 + 3
+    io.show("{sum}")
+    out none
+}
+  итог: ✓ вывод «5», ждали «5», вопросов 7
+
+задача 2: Subtract 4 from 10, multiply the difference by 3 and print the result on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → difference  (0.6818463103316661)
+  ? What will the variable difference be equal to?
+    → the difference of two values (first minus second)  (0.9288704672038619)
+  ? First value for difference?
+    → 10  (0.7360041109625457)
+  ? Second value for difference?
+    → 3  (0.6969790770885791)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.01
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.9007085096181686)
+  ? Which line of code is wrong and should be removed?
+    → @difference = 10 - 3  (единственный вариант — без вопроса)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.02429899099041103
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → difference  (0.8860260990067917)
+  ? What will the variable difference be equal to?
+    → the difference of two values (first minus second)  (0.9796812290342656)
+  ? First value for difference?
+    → 10  (0.8593325577532553)
+  ? Second value for difference?
+    → 4  (0.7669083713426449)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.02475307989546196
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (0.7073355517423107)
+  ? What should the new variable be called?
+    → product  (0.8810566919954361)
+  ? What will the variable product be equal to?
+    → the product of two values  (0.914726399251942)
+  ? First value for product?
+    → difference  (0.7183730989992383)
+  ? Second value for product?
+    → 3  (0.922895131862841)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.02853845431715655
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.952927158245192)
+  ? Which variable should be printed on the screen?
+    → product  (0.9977730369771723)
+  [IDE] вывод: «18»
+  ? Does the code written so far already do the whole task?
+    → 0.9122262487605998
+  код:
+use io
+
+program() {
+    @difference = 10 - 4
+    @product = difference * 3
+    io.show("{product}")
+    out none
+}
+  итог: ✓ вывод «18», ждали «18», вопросов 21
+
+задача 3: Print the text "Hello, Saltic" on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.6707012119725674)
+  ? What will the variable greeting be equal to?
+    → a single value  (0.9755370910162868)
+  ? Which value goes into greeting?
+    → the text "Hello, Saltic"  (единственный вариант — без вопроса)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.02531917047907204
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.9984244466894155)
+  ? Which variable should be printed on the screen?
+    → greeting  (единственный вариант — без вопроса)
+  [IDE] вывод: «Hello, Saltic»
+  ? Does the code written so far already do the whole task?
+    → 0.9388701112544685
+  код:
+use io
+
+program() {
+    @greeting = "Hello, Saltic"
+    io.show("{greeting}")
+    out none
+}
+  итог: ✓ вывод «Hello, Saltic», ждали «Hello, Saltic», вопросов 5
+
+решено: 3 из 3

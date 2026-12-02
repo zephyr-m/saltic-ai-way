@@ -53,6 +53,11 @@ Driver = Box {
     }
 
     skill choose(state, instructions, options) {
+        (group.count(options) == 1) {
+            @only = group.get(options, 0)
+            log = group.add(log, "  ? {instructions}\n    → {only}  (единственный вариант — без вопроса)")
+            out 0
+        }
         (model == LLAMA) {
             out choose_llama(state, instructions, options)
         }

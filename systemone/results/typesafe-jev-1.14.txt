@@ -1,0 +1,192 @@
+
+задача 1: Add the numbers 2 and 3 and print the sum on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → sum  (0.98)
+  ? What will the variable sum be equal to?
+    → the sum of two values  (0.89)
+  ? First value for sum?
+    → 2  (0.92)
+  ? Second value for sum?
+    → 3  (0.92)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.05
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.98)
+  ? Which variable should be printed on the screen?
+    → sum  (1)
+  [IDE] вывод: «5»
+  ? Does the code written so far already do the whole task?
+    → 0.92
+  код:
+use io
+
+program() {
+    @sum = 2 + 3
+    io.show("{sum}")
+    out none
+}
+  итог: ✓ вывод «5», ждали «5», вопросов 8
+
+задача 2: Subtract 4 from 10, multiply the difference by 3 and print the result on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.33)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.79)
+  ? First value for result?
+    → 10  (0.09)
+  ? Second value for result?
+    → 10  (0.07)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.02
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.79)
+  ? Which line of code is wrong and should be removed?
+    → @result = 10 * 10  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.04
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.48)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.35)
+  ? First value for result?
+    → 10  (0.35)
+  ? Second value for result?
+    → 3  (0.14)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.04
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.64)
+  ? Which line of code is wrong and should be removed?
+    → @result = 10 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.04
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.69)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.59)
+  ? First value for result?
+    → 10  (0.31)
+  ? Second value for result?
+    → 3  (0.22)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.04
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.5)
+  ? Which line of code is wrong and should be removed?
+    → @result = 10 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.05
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.53)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.57)
+  ? First value for result?
+    → 10  (0.31)
+  ? Second value for result?
+    → 3  (0.18)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.04
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.7)
+  ? Which line of code is wrong and should be removed?
+    → @result = 10 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.04
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.54)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.65)
+  ? First value for result?
+    → 10  (0.33)
+  ? Second value for result?
+    → 3  (0.19)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.04
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.72)
+  ? Which line of code is wrong and should be removed?
+    → @result = 10 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.05
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.54)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.63)
+  ? First value for result?
+    → 10  (0.22)
+  ? Second value for result?
+    → 3  (0.11)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.03
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.67)
+  ? Which line of code is wrong and should be removed?
+    → @result = 10 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.05
+  код:
+use io
+
+program() {
+
+    out none
+}
+  итог: ✗ вывод «», ждали «18», вопросов 48
+
+задача 3: Print the text "Hello, Saltic" on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.51)
+  ? What will the variable greeting be equal to?
+    → a single value  (0.41)
+  ? Which value goes into greeting?
+    → the text "Hello, Saltic"  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.04
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (1)
+  ? Which variable should be printed on the screen?
+    → greeting  (1)
+  [IDE] вывод: «Hello, Saltic»
+  ? Does the code written so far already do the whole task?
+    → 0.96
+  код:
+use io
+
+program() {
+    @greeting = "Hello, Saltic"
+    io.show("{greeting}")
+    out none
+}
+  итог: ✓ вывод «Hello, Saltic», ждали «Hello, Saltic», вопросов 7
+
+решено: 2 из 3

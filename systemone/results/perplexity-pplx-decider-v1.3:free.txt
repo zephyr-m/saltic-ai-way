@@ -1,0 +1,192 @@
+
+задача 1: Add the numbers 2 and 3 and print the sum on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → sum  (0.9457814971019542)
+  ? What will the variable sum be equal to?
+    → the sum of two values  (0.8172711889809167)
+  ? First value for sum?
+    → 2  (0.48873545892446835)
+  ? Second value for sum?
+    → 3  (0.9565013343747111)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.006758250345618579
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.9952001951449977)
+  ? Which variable should be printed on the screen?
+    → sum  (1)
+  [IDE] вывод: «5»
+  ? Does the code written so far already do the whole task?
+    → 0.9703903826517951
+  код:
+use io
+
+program() {
+    @sum = 2 + 3
+    io.show("{sum}")
+    out none
+}
+  итог: ✓ вывод «5», ждали «5», вопросов 8
+
+задача 2: Subtract 4 from 10, multiply the difference by 3 and print the result on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.5378981732688811)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.7813138310283273)
+  ? First value for result?
+    → 10  (0.09840068757889338)
+  ? Second value for result?
+    → 3  (0.8605519033726239)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.0007250893241612248
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.942689876170872)
+  ? Which line of code is wrong and should be removed?
+    → @result = 10 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.0019538714954577562
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.6334761041811625)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.7523925770220893)
+  ? First value for result?
+    → 4  (0.15323822066735054)
+  ? Second value for result?
+    → 3  (0.6639513323634829)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.015347561389360876
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.7491378713692061)
+  ? Which line of code is wrong and should be removed?
+    → @result = 4 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.0018088975417389073
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.5593387275957459)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.7414083666251156)
+  ? First value for result?
+    → 10  (0.2347000247975691)
+  ? Second value for result?
+    → 3  (0.6222253317525254)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.010407655992222278
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.6441677556667246)
+  ? Which line of code is wrong and should be removed?
+    → @result = 10 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.0013499850758106509
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.5255602412847885)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.6707546209636628)
+  ? First value for result?
+    → 3  (0.0975876348779567)
+  ? Second value for result?
+    → 3  (0.5666251500861191)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.004225756649789177
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.7445328600807324)
+  ? Which line of code is wrong and should be removed?
+    → @result = 3 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.0014421316959549607
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.5728195697555459)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.5909633702776276)
+  ? First value for result?
+    → 3  (0.26375013477833864)
+  ? Second value for result?
+    → 3  (0.5229603818441919)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.00997590033703975
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.7294606041966559)
+  ? Which line of code is wrong and should be removed?
+    → @result = 3 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.001370323456755095
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → result  (0.5045532660917255)
+  ? What will the variable result be equal to?
+    → the product of two values  (0.6116476996293932)
+  ? First value for result?
+    → 3  (0.21458223388592118)
+  ? Second value for result?
+    → 3  (0.5429643638170172)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.01017018096231839
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.7454423747901446)
+  ? Which line of code is wrong and should be removed?
+    → @result = 3 * 3  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.0030288341412939316
+  код:
+use io
+
+program() {
+
+    out none
+}
+  итог: ✗ вывод «», ждали «18», вопросов 48
+
+задача 3: Print the text "Hello, Saltic" on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственная кнопка — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.8288688919688645)
+  ? What will the variable greeting be equal to?
+    → a single value  (0.9534877467350316)
+  ? Which value goes into greeting?
+    → the text "Hello, Saltic"  (1)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.006969997421772649
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.9937968873223657)
+  ? Which variable should be printed on the screen?
+    → greeting  (1)
+  [IDE] вывод: «Hello, Saltic»
+  ? Does the code written so far already do the whole task?
+    → 0.9929413067265616
+  код:
+use io
+
+program() {
+    @greeting = "Hello, Saltic"
+    io.show("{greeting}")
+    out none
+}
+  итог: ✓ вывод «Hello, Saltic», ждали «Hello, Saltic», вопросов 7
+
+решено: 2 из 3

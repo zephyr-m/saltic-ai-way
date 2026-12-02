@@ -1,0 +1,220 @@
+
+задача 1: Add the numbers 2 and 3 and print the sum on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → sum  (0.8897124423524467)
+  ? What will the variable sum be equal to?
+    → the sum of two values  (0.8958513830589526)
+  ? First value for sum?
+    → 2  (0.9483250889213379)
+  ? Second value for sum?
+    → 3  (0.9527818025088042)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.021568666350365983
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.9877897400298665)
+  ? Which variable should be printed on the screen?
+    → sum  (единственный вариант — без вопроса)
+  [IDE] вывод: «5»
+  ? Does the code written so far already do the whole task?
+    → 0.9929493640025748
+  код:
+use io
+
+program() {
+    @sum = 2 + 3
+    io.show("{sum}")
+    out none
+}
+  итог: ✓ вывод «5», ждали «5», вопросов 7
+
+задача 2: Subtract 4 from 10, multiply the difference by 3 and print the result on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → difference  (0.777099587601303)
+  ? What will the variable difference be equal to?
+    → the difference of two values (first minus second)  (0.8964961763925161)
+  ? First value for difference?
+    → 10  (0.7307761294157671)
+  ? Second value for difference?
+    → 4  (0.5637300698211183)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.011213137638767601
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (0.8989404077152021)
+  ? What should the new variable be called?
+    → product  (0.806660118085494)
+  ? What will the variable product be equal to?
+    → the product of two values  (0.9526324072252522)
+  ? First value for product?
+    → difference  (0.9094982164445491)
+  ? Second value for product?
+    → 3  (0.8818726659956765)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.03127269610524399
+  ? Which action should be done next to complete the task?
+    → print the value of a variable on the screen  (0.9474304983433703)
+  ? Which variable should be printed on the screen?
+    → product  (0.9841843673098551)
+  [IDE] вывод: «18»
+  ? Does the code written so far already do the whole task?
+    → 0.9887225933947539
+  код:
+use io
+
+program() {
+    @difference = 10 - 4
+    @product = difference * 3
+    io.show("{product}")
+    out none
+}
+  итог: ✓ вывод «18», ждали «18», вопросов 14
+
+задача 3: Print the text "Hello, Saltic" on the screen.
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.4627399188203457)
+  ? What will the variable greeting be equal to?
+    → the sum of two values  (0.34917942924503187)
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? First value for greeting?
+    → ответ не прочитан
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? Second value for greeting?
+    → ответ не прочитан
+  [IDE] вывод: «the program did not compile»
+  ? Does the code written so far already do the whole task?
+    → 0.009553680634543458
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.8552920107402797)
+  ? Which line of code is wrong and should be removed?
+    → @greeting =  +   (единственный вариант — без вопроса)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.005603435851441636
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.7769991128225329)
+  ? What will the variable greeting be equal to?
+    → the sum of two values  (0.36081026779860953)
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? First value for greeting?
+    → ответ не прочитан
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? Second value for greeting?
+    → ответ не прочитан
+  [IDE] вывод: «the program did not compile»
+  ? Does the code written so far already do the whole task?
+    → 0.009608527363717874
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.2025182539871868)
+  ? Which line of code is wrong and should be removed?
+    → @greeting =  +   (единственный вариант — без вопроса)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.007953290900572263
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.851891088946411)
+  ? What will the variable greeting be equal to?
+    → the sum of two values  (0.5082112152207094)
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? First value for greeting?
+    → ответ не прочитан
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? Second value for greeting?
+    → ответ не прочитан
+  [IDE] вывод: «the program did not compile»
+  ? Does the code written so far already do the whole task?
+    → 0.01738955496178448
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.6113563500750827)
+  ? Which line of code is wrong and should be removed?
+    → @greeting =  +   (единственный вариант — без вопроса)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.008767245042663342
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.8090932943730131)
+  ? What will the variable greeting be equal to?
+    → the sum of two values  (0.5451571822213968)
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? First value for greeting?
+    → ответ не прочитан
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? Second value for greeting?
+    → ответ не прочитан
+  [IDE] вывод: «the program did not compile»
+  ? Does the code written so far already do the whole task?
+    → 0.02156868123990608
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.5899507988745425)
+  ? Which line of code is wrong and should be removed?
+    → @greeting =  +   (единственный вариант — без вопроса)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.004202982562376783
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.8892791325296932)
+  ? What will the variable greeting be equal to?
+    → the sum of two values  (0.5379504838363247)
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? First value for greeting?
+    → ответ не прочитан
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? Second value for greeting?
+    → ответ не прочитан
+  [IDE] вывод: «the program did not compile»
+  ? Does the code written so far already do the whole task?
+    → 0.017095730914570655
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.3944585483611782)
+  ? Which line of code is wrong and should be removed?
+    → @greeting =  +   (единственный вариант — без вопроса)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.01108569184653802
+  ? Which action should be done next to complete the task?
+    → declare a new variable  (единственный вариант — без вопроса)
+  ? What should the new variable be called?
+    → greeting  (0.8911960568895833)
+  ? What will the variable greeting be equal to?
+    → the sum of two values  (0.3589401819221412)
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? First value for greeting?
+    → ответ не прочитан
+  ответ без answers: {"error":{"message":"HTTP 422: {\"error\":{\"message\":\"A Choice needs at least 2 options.\",\"type\":\"invalid_request_error\",\"param\":\"questions.q.criteria\",\"code\":null}}","code":422}}
+  ? Second value for greeting?
+    → ответ не прочитан
+  [IDE] вывод: «the program did not compile»
+  ? Does the code written so far already do the whole task?
+    → 0.02360910687766031
+  ? Which action should be done next to complete the task?
+    → remove a line of code that is wrong  (0.3534374582523254)
+  ? Which line of code is wrong and should be removed?
+    → @greeting =  +   (единственный вариант — без вопроса)
+  [IDE] вывод: «»
+  ? Does the code written so far already do the whole task?
+    → 0.010116396295232286
+  код:
+use io
+
+program() {
+
+    out none
+}
+  итог: ✗ вывод «», ждали «Hello, Saltic», вопросов 42
+
+решено: 2 из 3
