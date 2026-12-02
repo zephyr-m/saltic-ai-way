@@ -1,0 +1,166 @@
+-- exam — экзаменатор протокола «геймпад» (saltic/docs/protocols/GAMEPAD.md): водит
+-- открытую программу Saltic через MCP-сервер saltic-gamepad (дочерний процесс, JSON-RPC
+-- по строкам) — вся цепочка, как у ИИ: MCP → ящик → программа. Проверяет:
+--   G-26 — на каждое нажатие есть ответ; G-28 / G-4 — у фокуса id, роль, имя;
+--   G-5 / G-6 — роль и состояние из списков; G-29 — нет «\u» в тексте ответа;
+--   G-27 / G-17 — объявленный сосед = куда реально попал шаг («—» — фокус стоит);
+--   G-3 / G-25 — неизвестная кнопка: ответ с причиной, программа жива.
+-- Обход — STEPS шагов по кругу направлений WALK. B не жмёт: на верхнем уровне это выход.
+--
+-- Exam { child, number, suite } — хозяин: press(button) -> json.Value ответа или
+--     NULL (нет ответа); checked(answer, button) — проверки формы ответа; walk() —
+--     обход со сверкой соседей; strange() — неизвестная кнопка; begin() -> yes, если
+--     MCP запущен и ответил; finish() — итог (TestsFailed, если провалы)
+-- Внутри: words(item, name) -> строка поля (json.Text → UTF-8)
+-- program() — экзамен; TestsFailed, если что-то не доказано
+
+use io
+use core.str
+use core.group
+use core.process
+use craft.mantis
+use craft.protocols.data.json
+use craft.protocols.data.json.value
+use craft.protocols.data.json.reader
+use craft.protocols.data.json.writer
+
+SERVER = "saltic-gamepad"
+WALK = ["down", "down", "right", "down", "left", "up", "right", "right", "up", "left"]
+STEPS = 30
+ROLES = ["button", "tab", "switch", "listitem", "menuitem", "link", "textbox"]
+STATES = ["", "selected", "expanded", "checked"]
+NONE = "—"
+
+Exam = Box {
+    child = process.Process {},
+    number = 0,
+    suite = mantis.Mantis {},
+    value_ops = Value {},
+    reader_ops = Reader {},
+    writer_ops = Writer {}
+
+    skill words(item, name) {
+        @found = value_ops.get(item, name)
+        (found.found == no) {
+            out ""
+        }
+        (value_ops.is_kind(found.value, json.JsonKind.STRING) == no) {
+            out ""
+        }
+        @made = ""
+        drum (found.value.string.units) {
+            @unit = group.get(found.value.string.units, beat)
+            pick {
+                (unit < 128) {
+                    made = str.concat(made, str.from_byte(unit))
+                }
+                (unit < 2048) {
+                    made = str.concat(made, str.concat(str.from_byte(192 + unit / 64), str.from_byte(128 + unit % 64)))
+                }
+                {
+                    made = str.concat(made, str.concat(str.from_byte(224 + unit / 4096), str.concat(str.from_byte(128 + unit / 64 % 64), str.from_byte(128 + unit % 64))))
+                }
+            }
+        }
+        out made
+    }
+
+    skill press(button) {
+        number = number + 1
+        @call = writer_ops.encode(value_ops.object([value_ops.field("jsonrpc", value_ops.string("2.0")), value_ops.field("id", value_ops.number(number)), value_ops.field("method", value_ops.string("tools/call")), value_ops.field("params", value_ops.object([value_ops.field("name", value_ops.string("gamepad")), value_ops.field("arguments", value_ops.object([value_ops.field("button", value_ops.string(button))]))]))]))
+        child.send("{call}\n")
+        @line = child.next() rescue |err| {
+            ""
+        }
+        @read = reader_ops.parse(line)
+        (read.ok == no) {
+            out value_ops.null_value()
+        }
+        @result = value_ops.get(read.value, "result")
+        @content = value_ops.get(result.value, "content")
+        (content.found == no) {
+            out value_ops.null_value()
+        }
+        @text = words(group.get(content.value.items, 0), "text")
+        suite.denies("G-29: «{button}» — в ответе нет \\u", str.contains(text, "\\u"))
+        @inner = reader_ops.parse(text)
+        (inner.ok == no) {
+            out value_ops.null_value()
+        }
+        out inner.value
+    }
+
+    skill checked(answer, button) {
+        @alive = value_ops.is_kind(answer, json.JsonKind.OBJECT)
+        suite.confirms("G-26: «{button}» — есть ответ", alive)
+        (alive == no) {
+            out none
+        }
+        @focus = value_ops.get(answer, "focus")
+        (value_ops.is_kind(focus.value, json.JsonKind.OBJECT) == yes) {
+            @role = words(focus.value, "role")
+            @name = words(focus.value, "name")
+            @state = words(focus.value, "state")
+            suite.confirms("G-4: «{button}» — у фокуса есть id и имя", (str.bytes(words(focus.value, "id")) > 0) ○ (str.bytes(name) > 0))
+            suite.confirms("G-5: «{button}» — роль «{role}» из списка", group.contains(ROLES, role))
+            suite.confirms("G-6: «{button}» — состояние «{state}» из списка", group.contains(STATES, state))
+        }
+        out none
+    }
+
+    skill walk() {
+        @answer = press("up")
+        checked(answer, "up")
+        drum (STEPS) {
+            @way = group.get(WALK, beat % group.count(WALK))
+            @focus = value_ops.get(answer, "focus")
+            @before = words(focus.value, "name")
+            @promised = words(answer, way)
+            answer = press(way)
+            checked(answer, way)
+            @after = value_ops.get(answer, "focus")
+            @landed = words(after.value, "name")
+            (promised == NONE) {
+                suite.equal("G-17: «{way}» с «{before}» — туда некуда, фокус стоит", landed, before)
+            }
+            ((promised == NONE) == no) {
+                suite.equal("G-27: «{way}» с «{before}» — попал, куда обещано", landed, promised)
+            }
+        }
+        out none
+    }
+
+    skill begin() {
+        child = process.talk([SERVER], "", [])
+        child.send("\{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":\{\}\}\n")
+        child.next() rescue |err| {
+            io.show("MCP-сервер {SERVER} не ответил: {err}")
+            out no
+        }
+        out yes
+    }
+
+    skill finish() {
+        child.close_input()
+        out suite.done()
+    }
+
+    skill strange() {
+        @answer = press("Z9")
+        @note = words(answer, "note")
+        suite.confirms("G-3 / G-25: неизвестная кнопка — ответ с причиной", str.bytes(note) > 0)
+        @again = press("up")
+        checked(again, "up")
+        out none
+    }
+}
+
+program() {
+    @exam = Exam {}
+    (exam.begin() == no) {
+        out none
+    }
+    exam.walk()
+    exam.strange()
+    out exam.finish()
+}

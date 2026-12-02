@@ -1,7 +1,7 @@
--- gamepad — сервер MCP «геймпад» по stdio: модель водит программу Saltic только
--- кнопками протокола (saltic/docs/protocols/GAMEPAD.md). Два инструмента:
---   gamepad_pad   — какие кнопки сейчас есть (до 8 за раз, страницы — next/previous)
---   gamepad_press — нажать кнопку по id; ответ — уже новый набор кнопок
+-- gamepad — сервер MCP «геймпад» по stdio: модель водит программу Saltic как человек с
+-- геймпадом (saltic/docs/protocols/GAMEPAD.md): фокус стоит на одной кнопке экрана,
+-- инструмент один — gamepad(button): up / down / left / right, A, B, X, Y, LB, RB, LT,
+-- RT, start, select, L3, R3 (BUTTONS); ответ — где фокус и что вокруг.
 -- Транспорт — почтовый ящик программы (у языка пока нет слушающего сокета):
 -- запрос — ~/BOX/request.json {"seq", "cmd", "id"}, ответ — ~/BOX/response.json с тем
 -- же seq. Ответа нет за WAIT мс — так и говорим: программа не открыта или занята.
@@ -26,6 +26,7 @@ use craft.protocols.data.json.reader
 use craft.protocols.data.json.writer
 
 BOX = ".cache/salticide/pad"
+BUTTONS = ["up", "down", "left", "right", "A", "B", "X", "Y", "LB", "RB", "LT", "RT", "start", "select", "L3", "R3"]
 WAIT = 5000
 NAP = 50
 VERSION = "2025-06-18"
@@ -80,16 +81,21 @@ Gamepad = Box {
     }
 
     skill tools() {
+        @keys = []
+        drum (BUTTONS) {
+            keys = group.add(keys, value_ops.string(group.get(BUTTONS, beat)))
+        }
+        @button = value_ops.object([value_ops.field("type", value_ops.string("string")), value_ops.field("enum", value_ops.array(keys))])
+        @shaped = value_ops.object([value_ops.field("type", value_ops.string("object")), value_ops.field("properties", value_ops.object([value_ops.field("button", button), value_ops.field("text", value_ops.object([value_ops.field("type", value_ops.string("string"))]))])), value_ops.field("required", value_ops.array([value_ops.string("button")]))])
         out value_ops.array([
-            tool("gamepad_pad", "Какие кнопки сейчас есть в программе Saltic (протокол «геймпад»). Ответ — JSON: buttons [\{id, role, name, state\}], page, pages, note. За раз — до 8 кнопок; остальные — на следующих страницах (кнопки next / previous).", shape([])),
-            tool("gamepad_press", "Нажать кнопку по её id из последнего gamepad_pad. Ответ — новый набор кнопок; note говорит, что случилось (unknown_button — такой кнопки на этой странице нет).", shape(["id"]))
+            tool("gamepad", "Нажать кнопку геймпада в программе Saltic. up / down / left / right — переставить фокус на соседнюю кнопку экрана в ту сторону; A — нажать кнопку в фокусе; B — назад (закрыть меню, окно мастера); LB / RB — соседняя вкладка; LT / RT — прокрутка там, где фокус; start — меню программы; Y — поиск файла: набранное — поле text (в любой следующий вызов). Ответ — где сейчас фокус и что вокруг: app, focus \{id, role, name, state\}, up / down / left / right — что будет в фокусе после шага в ту сторону («—» — туда некуда), note — что случилось.", shaped)
         ])
     }
 
-    skill asked(cmd, id) {
+    skill asked(cmd, id, words) {
         seq = seq + 1
         @mark = time.now() % 1000000 * 100 + seq % 100
-        @request = writer_ops.encode(value_ops.object([value_ops.field("seq", value_ops.number(mark)), value_ops.field("cmd", value_ops.string(cmd)), value_ops.field("id", value_ops.string(id))]))
+        @request = writer_ops.encode(value_ops.object([value_ops.field("seq", value_ops.number(mark)), value_ops.field("cmd", value_ops.string(cmd)), value_ops.field("id", value_ops.string(id)), value_ops.field("text", value_ops.string(words))]))
         @place = "{home}/{BOX}"
         process.run(["mkdir", "-p", place], "", []) rescue |err| {
             out ["ящик {place} не создан: {err}", yes]
@@ -151,13 +157,15 @@ Gamepad = Box {
             }
             @name = value_ops.get(params.value, "name")
             @done = ["нет такого инструмента", yes]
-            (value_ops.string_equal(name.value, "gamepad_pad") == yes) {
-                done = asked("pad", "")
-            }
-            (value_ops.string_equal(name.value, "gamepad_press") == yes) {
+            (value_ops.string_equal(name.value, "gamepad") == yes) {
                 @args = value_ops.get(params.value, "arguments")
-                @button = value_ops.get(args.value, "id")
-                done = asked("press", plain(button.value))
+                @button = value_ops.get(args.value, "button")
+                @words = ""
+                @typed = value_ops.get(args.value, "text")
+                (typed.found == yes) {
+                    words = plain(typed.value)
+                }
+                done = asked("button", plain(button.value), words)
             }
             @content = value_ops.array([value_ops.object([value_ops.field("type", value_ops.string("text")), value_ops.field("text", value_ops.string(group.get(done, 0)))])])
             out reply(id.value, value_ops.object([value_ops.field("content", content), value_ops.field("isError", value_ops.answer_value(group.get(done, 1)))]))

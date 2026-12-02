@@ -35,3 +35,14 @@ SALTIC_HOME=~/dev/rnd/saltic ~/dev/rnd/saltic/bootstrap/saltic gamepad/main.salt
 install -Dm755 .cache/gamepad ~/.local/bin/saltic-gamepad
 claude mcp add saltic-gamepad -- ~/.local/bin/saltic-gamepad
 ```
+
+### exam — экзаменатор протокола
+
+Водит открытую программу через MCP-сервер `saltic-gamepad` и проверяет требования
+`GAMEPAD.md` (G-3…G-6, G-17, G-25…G-29): объявленный сосед = куда реально попал шаг,
+роли и состояния из списков, кириллица без `\u`, неизвестная кнопка — ответ с причиной.
+
+```
+SALTIC_HOME=~/dev/rnd/saltic ~/dev/rnd/saltic/bootstrap/saltic gamepad/exam/main.saltic .cache/exam 67108864 x86_64
+.cache/exam
+```
