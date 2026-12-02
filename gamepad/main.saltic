@@ -86,17 +86,20 @@ Gamepad = Box {
             keys = group.add(keys, value_ops.string(group.get(BUTTONS, beat)))
         }
         @button = value_ops.object([value_ops.field("type", value_ops.string("string")), value_ops.field("enum", value_ops.array(keys))])
-        @shaped = value_ops.object([value_ops.field("type", value_ops.string("object")), value_ops.field("properties", value_ops.object([value_ops.field("button", button), value_ops.field("text", value_ops.object([value_ops.field("type", value_ops.string("string"))]))])), value_ops.field("required", value_ops.array([value_ops.string("button")]))])
+        @shaped = value_ops.object([value_ops.field("type", value_ops.string("object")), value_ops.field("properties", value_ops.object([value_ops.field("button", button), value_ops.field("text", value_ops.object([value_ops.field("type", value_ops.string("string"))])), value_ops.field("agent", value_ops.object([value_ops.field("type", value_ops.string("string"))]))])), value_ops.field("required", value_ops.array([value_ops.string("button")]))])
         out value_ops.array([
-            tool("gamepad", "Нажать кнопку геймпада в программе Saltic. up / down / left / right — переставить фокус на соседнюю кнопку экрана в ту сторону; A — нажать кнопку в фокусе; B — назад (закрыть меню, окно мастера); LB / RB — соседняя вкладка; LT / RT — прокрутка там, где фокус; start — меню программы; Y — поиск файла: набранное — поле text (в любой следующий вызов). Ответ — где сейчас фокус и что вокруг: app, focus \{id, role, name, state\}, up / down / left / right — что будет в фокусе после шага в ту сторону («—» — туда некуда), note — что случилось.", shaped)
+            tool("gamepad", "Нажать кнопку геймпада в программе Saltic. up / down / left / right — переставить фокус на соседнюю кнопку экрана в ту сторону; A — нажать кнопку в фокусе; B — назад (закрыть меню, окно мастера); LB / RB — соседняя вкладка; LT / RT — прокрутка там, где фокус; start — меню программы; Y — поиск файла: набранное — поле text (в любой следующий вызов). agent — твоё имя (латиницей, одно слово): у каждого агента свой вид программы, свой фокус и свои вкладки, человеку не мешаешь; без agent — водишь вид человека. Ответ — где сейчас фокус и что вокруг: app, focus \{id, role, name, state\}, up / down / left / right — что будет в фокусе после шага в ту сторону («—» — туда некуда), note — что случилось.", shaped)
         ])
     }
 
-    skill asked(cmd, id, words) {
+    skill asked(cmd, id, words, who) {
         seq = seq + 1
         @mark = time.now() % 1000000 * 100 + seq % 100
         @request = writer_ops.encode(value_ops.object([value_ops.field("seq", value_ops.number(mark)), value_ops.field("cmd", value_ops.string(cmd)), value_ops.field("id", value_ops.string(id)), value_ops.field("text", value_ops.string(words))]))
         @place = "{home}/{BOX}"
+        ((who == "") == no) {
+            place = "{place}/{who}"
+        }
         process.run(["mkdir", "-p", place], "", []) rescue |err| {
             out ["ящик {place} не создан: {err}", yes]
         }
@@ -165,7 +168,12 @@ Gamepad = Box {
                 (typed.found == yes) {
                     words = plain(typed.value)
                 }
-                done = asked("button", plain(button.value), words)
+                @who = ""
+                @named = value_ops.get(args.value, "agent")
+                (named.found == yes) {
+                    who = plain(named.value)
+                }
+                done = asked("button", plain(button.value), words, who)
             }
             @content = value_ops.array([value_ops.object([value_ops.field("type", value_ops.string("text")), value_ops.field("text", value_ops.string(group.get(done, 0)))])])
             out reply(id.value, value_ops.object([value_ops.field("content", content), value_ops.field("isError", value_ops.answer_value(group.get(done, 1)))]))
